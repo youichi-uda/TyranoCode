@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.4 — Unreleased
+## 0.1.4 — 2026-12-25
 
 ### Fixed
 - Renaming a variable did not work when another variable starts with the same name, and could overwrite the start of an `[if]` tag
