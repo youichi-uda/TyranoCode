@@ -15,3 +15,4 @@ docs/**
 **/*.map
 **/*.ts
 !**/*.d.ts
+PROMO.md
