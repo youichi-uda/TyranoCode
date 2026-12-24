@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.4 — Unreleased
+
+### Fixed
+- Renaming a variable did not work when another variable starts with the same name, and could overwrite the start of an `[if]` tag
+- Renaming a variable now also changes `&f.name`, `[elsif]`, `name="f.name"` and `[iscript]`, and leaves names such as `self.name` alone
+- Labels and macros with Japanese names could not be renamed
+- Renaming a character now also changes the `#name` lines
+- Renaming a file could point the scenarios at another existing file. It is now refused
+- Renaming a file no longer changes a file of the same name in another folder, and keeps the extension
+- A new name that is not allowed or already used is refused
+
 ## 0.1.0 — 2025-03-12
 
 Initial release.

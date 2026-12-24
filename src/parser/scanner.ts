@@ -3,6 +3,9 @@
  * Tokenizes .ks files into a stream of tokens for the parser.
  */
 
+/** Names of tags and macros can be Japanese. */
+const WORD = /[\p{L}\p{N}_]/u;
+
 export type TokenType =
   | 'TAG_OPEN'       // [
   | 'TAG_CLOSE'      // ]
@@ -121,7 +124,7 @@ export class Scanner {
     const startCol = this.column;
     this.advance(); // skip *
     let name = '';
-    while (this.pos < this.source.length && /[\w]/.test(this.peek())) {
+    while (this.pos < this.source.length && /[^\s|]/.test(this.peek())) {
       name += this.peek();
       this.advance();
     }
@@ -154,7 +157,7 @@ export class Scanner {
       // Speaker name tag: [#name] or [#]
       tagName += '#';
       this.advance();
-      while (this.pos < this.source.length && /[\w_]/.test(this.peek())) {
+      while (this.pos < this.source.length && WORD.test(this.peek())) {
         tagName += this.peek();
         this.advance();
       }
@@ -162,12 +165,12 @@ export class Scanner {
       // Closing tag: [/ruby], [/b], etc.
       tagName += '/';
       this.advance();
-      while (this.pos < this.source.length && /[\w_]/.test(this.peek())) {
+      while (this.pos < this.source.length && WORD.test(this.peek())) {
         tagName += this.peek();
         this.advance();
       }
     } else {
-      while (this.pos < this.source.length && /[\w_]/.test(this.peek())) {
+      while (this.pos < this.source.length && WORD.test(this.peek())) {
         tagName += this.peek();
         this.advance();
       }
@@ -196,7 +199,7 @@ export class Scanner {
 
     let tagName = '';
     const nameStartCol = this.column;
-    while (this.pos < this.source.length && /[\w_]/.test(this.peek())) {
+    while (this.pos < this.source.length && WORD.test(this.peek())) {
       tagName += this.peek();
       this.advance();
     }
